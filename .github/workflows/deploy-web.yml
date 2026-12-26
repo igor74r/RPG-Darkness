@@ -1,4 +1,4 @@
-name: CI and browser deploy
+name: Build and publish browser game
 
 on:
   push:
@@ -17,46 +17,44 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  validate:
-    name: Godot CI check
+  build:
+    name: Build game directly from main
     runs-on: ubuntu-24.04
     container:
       image: barichello/godot-ci:4.3
     steps:
-      - name: Checkout
+      - name: Checkout main repository
         uses: actions/checkout@v4
         with:
+          ref: main
           lfs: true
       - name: Configure Godot export templates
         run: |
           mkdir -p ~/.local/share/godot/export_templates ~/.config
           mv /root/.config/godot ~/.config/godot
           mv /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/4.3.stable
-      - name: Import and validate project
+      - name: Import project from repository root
         run: godot --headless --editor --path . --quit
-      - name: Check Web export
+      - name: Export this project for browser
         run: |
           mkdir -p build/web
           godot --headless --path . --export-release "Web" build/web/index.html
-      - name: Upload Web build
+          test -s build/web/index.html
+      - name: Upload browser build
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
 
   deploy:
-    name: Publish browser game
+    name: Publish this repository's game
     if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
-    needs: validate
+    needs: build
     steps:
-      - name: Enable and configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Deploy to GitHub Pages
+      - name: Deploy browser build
         id: deployment
         uses: actions/deploy-pages@v4
