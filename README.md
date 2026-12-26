@@ -1,7 +1,16 @@
 # RPG-Darkness
 
-> **[▶ ИГРАТЬ В БРАУЗЕРЕ](https://igor74r.github.io/RPG-Darkness/)** — запуск игры без установки.
+<p align="center">
+  <a href="https://igor74r.github.io/RPG-Darkness/">
+    <img src="https://img.shields.io/badge/▶_ИГРАТЬ_В_БРАУЗЕРЕ-Нажми_и_играй-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Играть в браузере">
+  </a>
+</p>
 
+<p align="center">
+  <a href="https://github.com/igor74r/RPG-Darkness/actions/workflows/deploy-web.yml">
+    <img src="https://github.com/igor74r/RPG-Darkness/actions/workflows/deploy-web.yml/badge.svg" alt="Godot CI">
+  </a>
+</p>
 
 **RPG-Darkness** — мрачная фэнтезийная экшен-RPG с полностью плоским 2D-миром и видом строго сверху. Проект разрабатывается на Godot 4. Визуальный стиль основан на оригинальной детализированной 2D-графике: собственные персонажи, окружение, предметы, интерфейс и эффекты.
 
