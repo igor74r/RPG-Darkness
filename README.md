@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/igor74r/RPG-Darkness/actions/workflows/deploy-web.yml">
+  <a href="https://github.com/igor74r/RPG-Darkness/actions/workflows/ci.yml">
     <img src="https://github.com/igor74r/RPG-Darkness/actions/workflows/deploy-web.yml/badge.svg" alt="Godot CI">
   </a>
 </p>
