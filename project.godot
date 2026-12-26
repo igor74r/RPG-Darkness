@@ -5,6 +5,8 @@ config_version=5
 
 [application]
 
+run/main_scene="res://scenes/main/main.tscn"
+
 config/name="RPG-Darkness"
 config/description="A custom-art, strict top-down 2D dark-fantasy action RPG."
 config/features=PackedStringArray("4.0", "GL Compatibility")
