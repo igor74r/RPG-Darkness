@@ -53,8 +53,10 @@ jobs:
     runs-on: ubuntu-24.04
     needs: validate
     steps:
-      - name: Configure GitHub Pages
+      - name: Enable and configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
