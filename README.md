@@ -1,71 +1,33 @@
 # RPG-Darkness
 
-A 2D top-down dark-fantasy action RPG built with Godot 4.
+**RPG-Darkness** — мрачная фэнтезийная экшен-RPG с полностью плоским 2D-миром и видом строго сверху. Проект разрабатывается на Godot 4. Визуальный стиль основан на оригинальной детализированной 2D-графике: собственные персонажи, окружение, предметы, интерфейс и эффекты.
 
-## Project structure
+Цель проекта — создать глубокую Action RPG с динамичными боями, разнообразными противниками, навыками, экипировкой, добычей предметов, исследованием мира и сражениями с боссами. Игра изначально проектируется с учётом запуска в браузере, а в дальнейшем — как самостоятельное приложение для Windows и других настольных платформ.
 
-```text
-RPG-Darkness/
-├── project.godot
-├── README.md
-├── .gitignore
-├── docs/                       # Architecture, design decisions and development notes
-├── scenes/                     # Godot scenes (.tscn), grouped by gameplay feature
-│   ├── main/                   # Application entry point and boot flow
-│   ├── world/                  # Maps, rooms and environment scenes
-│   ├── player/                 # Player scenes
-│   ├── enemies/                # Enemy scenes
-│   ├── combat/                 # Projectiles, hitboxes and combat effects
-│   └── ui/                     # HUD, menus and inventory screens
-├── scripts/                    # GDScript source; keep logic out of scene files
-│   ├── core/                   # Shared infrastructure and global services
-│   ├── player/                 # Player movement, input and state
-│   ├── combat/                 # Damage, attacks and combat rules
-│   ├── enemies/                # Enemy AI and behaviour
-│   ├── items/                  # Item definitions and equipment logic
-│   ├── world/                  # World interactions and level logic
-│   ├── ui/                     # UI behaviour
-│   └── utilities/              # Small reusable helpers
-├── resources/                  # Data-driven .tres resources
-│   ├── items/
-│   ├── skills/
-│   ├── enemies/
-│   └── characters/
-├── assets/                     # Original art, audio, fonts and imported source files
-│   ├── characters/
-│   ├── environments/
-│   ├── items/
-│   ├── effects/
-│   ├── ui/
-│   ├── audio/
-│   └── fonts/
-└── tests/                      # Automated tests and test scenes
-```
+## Принципы разработки
 
-## Organization rules
+- **Одна ответственность на скрипт.** Движение, бой, инвентарь, искусственный интеллект и интерфейс должны быть разделены на отдельные компоненты.
+- **Сцены отвечают за композицию, скрипты — за поведение.** Не размещать большую часть игровой логики непосредственно в сценах.
+- **Данные отдельно от логики.** Для описания предметов, навыков и противников использовать собственные ресурсы Godot.
+- **Организация по игровым системам.** Связанные сцены, скрипты, ресурсы и тесты должны быть легко находимы.
+- **Понятные имена.** Использовать названия, отражающие назначение файла, например `player_movement.gd`, `damage_receiver.gd` и `inventory_panel.gd`.
+- **Без лишних глобальных менеджеров.** Автозагрузку применять только для действительно общих систем.
+- **Только оригинальная 2D-графика.** Мир должен оставаться плоским, с камерой строго сверху. Не использовать 3D-модели, псевдоизометрию, примитивные заглушки и стандартные наборы иконок вместо авторских ресурсов.
+- **Сначала браузер, затем настольные платформы.** Совместимость с Web учитывать с самого начала, сохраняя возможность собрать тот же проект как отдельное приложение.
 
-- **One responsibility per script.** Split movement, combat, inventory, AI and UI into separate scripts.
-- **Scenes own composition; scripts own behaviour.** Avoid putting large gameplay logic directly in scene files.
-- **Keep data separate from behaviour.** Use custom Resources in `resources/` for item, skill and enemy definitions.
-- **Feature-based naming.** Keep a feature's scene, script, resource and tests easy to find; do not create giant catch-all scripts.
-- **Use clear names.** Prefer `player_movement.gd`, `damage_receiver.gd` and `inventory_panel.gd` over vague names such as `manager.gd`.
-- **Avoid premature global singletons.** Add an Autoload only for genuinely application-wide services.
-- **Original 2D assets.** The visual target is a genuinely flat, strict top-down 2D world with custom-made art—not 3D viewed from above, placeholder icons or generic asset packs.
-- **Browser first, desktop later.** Keep browser compatibility in mind while retaining the ability to export the same project as a native desktop game.
+## Соглашения об именовании
 
-## Naming conventions
+- Файлы и папки: `snake_case`
+- Классы GDScript: `PascalCase`
+- Переменные и функции: `snake_case`
+- Константы: `UPPER_SNAKE_CASE`
+- Названия сцен и ресурсов должны ясно описывать их назначение.
 
-- Files and folders: `snake_case`
-- GDScript classes: `PascalCase`
-- Variables and functions: `snake_case`
-- Constants: `UPPER_SNAKE_CASE`
-- Scene and resource names should describe their feature and purpose.
+## Порядок работы
 
-## Development workflow
+1. Вносить изменения небольшими, законченными задачами.
+2. Хранить код, сцены, данные и тесты в соответствующих каталогах.
+3. После изменений запускать проект и проверять затронутые системы.
+4. Объединять связанные изменения в коммиты с понятными сообщениями.
 
-1. Make a focused change for one feature.
-2. Keep scripts, scenes, data and tests in their corresponding folders.
-3. Run the project and relevant tests after changes.
-4. Commit related changes together with a descriptive message.
-
-The project starts intentionally small. Add folders and systems when a real feature needs them; do not create empty abstractions just for the sake of architecture.
+Проект будет развиваться постепенно. Новые системы и абстракции добавляются тогда, когда они действительно нужны игре.
