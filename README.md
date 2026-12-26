@@ -1,9 +1,7 @@
 # RPG-Darkness
 
 <p align="center">
-  <a href="https://igor74r.github.io/RPG-Darkness/">
-    <img src="https://img.shields.io/badge/▶_ИГРАТЬ_В_БРАУЗЕРЕ-Нажми_и_играй-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Играть в браузере">
-  </a>
+  <a href="https://igor74r.github.io/RPG-Darkness/" target="_blank" rel="noopener"><img alt="Играть в браузере" src="https://img.shields.io/badge/Играть_в_браузере-Запустить-7c3aed?style=for-the-badge"></a>
 </p>
 
 <p align="center">
