@@ -1,0 +1,16 @@
+# Godot generated/imported data
+.godot/
+.import/
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Local export output (keep export presets/configuration under version control if added)
+build/
+dist/
+exports/
